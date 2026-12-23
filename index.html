@@ -182,7 +182,7 @@ nav a:hover {
   font-weight:bold;
 }
 
-/* ÜRÜN GÖRSELİ */
+/* ANA EKRAN ÜRÜN GÖRSELLERİ */
 
 .product-art {
   height:390px;
@@ -438,7 +438,7 @@ section {
   color:var(--muted);
 }
 
-/* FORM ALANLARI */
+/* FORMLAR */
 
 .forms {
   display:grid;
@@ -500,7 +500,7 @@ section {
   color:var(--muted);
 }
 
-/* İLETİŞİM VE ALT BİLGİ */
+/* İLETİŞİM */
 
 .contact {
   background:var(--paper);
@@ -510,6 +510,8 @@ section {
   color:var(--muted);
   margin:15px 0 22px;
 }
+
+/* ALT BİLGİ */
 
 footer {
   padding:45px 7% 90px;
@@ -527,7 +529,7 @@ footer p {
   margin-top:10px;
 }
 
-/* MOBİL ALT MENÜ */
+/* MOBİL MENÜ */
 
 .mobile-menu {
   display:none;
@@ -569,33 +571,30 @@ footer p {
   }
 
   .hero {
-  grid-template-columns:1fr;
-  padding:42px 23px 25px;
-  min-height:auto;
-}
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:28px 20px 24px;
+    min-height:auto;
+  }
 
-.hero-buttons {
-  margin-top:22px;
-}
+  .hero > div:first-child {
+    display:contents;
+  }
 
-.product-art {
-  height:260px;
-  margin-top:10px;
-}
-
-.mobile-menu {
-  height:66px;
-}
-
-body {
-  padding-bottom:66px;
-}
+  .hero .kicker {
+    order:1;
+    font-size:10px;
+    letter-spacing:2px;
+  }
 
   .hero h1 {
-    font-size:36px;
+    order:2;
+    font-size:34px;
     line-height:1.08;
-    letter-spacing:-1.2px;
-    max-width:100%;
+    letter-spacing:-1px;
+    margin:12px 0;
   }
 
   .hero h1 br {
@@ -603,30 +602,64 @@ body {
   }
 
   .hero p {
-    font-size:15px;
-    line-height:1.65;
+    order:3;
+    font-size:14px;
+    line-height:1.55;
+    margin-bottom:4px;
   }
 
   .product-art {
-    height:290px;
-    margin-top:15px;
+    order:4;
+    width:100%;
+    height:210px;
+    margin:0;
+    flex-shrink:0;
   }
 
   .product-circle {
-    width:220px;
-    height:220px;
+    width:155px;
+    height:155px;
   }
 
   .package {
-    transform:scale(.78) rotate(-10deg);
+    width:110px;
+    height:150px;
+    padding:12px 8px;
+    border-radius:10px;
+  }
+
+  .package small {
+    font-size:7px;
+  }
+
+  .package strong {
+    font-size:15px;
+  }
+
+  .package span {
+    font-size:10px;
   }
 
   .package.second {
-    transform:scale(.78) rotate(9deg) translate(110px,-30px);
+    transform:rotate(9deg) translate(75px,-12px);
   }
 
   .package.third {
-    transform:scale(.78) rotate(-5deg) translate(40px,130px);
+    width:115px;
+    height:100px;
+    transform:rotate(-5deg) translate(20px,75px);
+  }
+
+  .hero-buttons {
+    order:5;
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+  }
+
+  .hero-buttons a {
+    font-size:13px;
+    padding:11px 13px;
   }
 
   section {
@@ -672,6 +705,7 @@ body {
     display:flex;
     justify-content:space-around;
     align-items:center;
+    min-height:66px;
     background:white;
     border-top:1px solid var(--line);
     padding:9px 3px calc(9px + env(safe-area-inset-bottom));
@@ -691,18 +725,29 @@ body {
     margin-bottom:2px;
   }
 
+  body {
+    padding-bottom:80px;
+  }
+
   footer {
     padding-bottom:105px;
   }
 }
 
+/* KÜÇÜK TELEFONLAR */
+
 @media(max-width:380px) {
+
   .hero h1 {
-    font-size:32px;
+    font-size:30px;
   }
 
   .logo {
     font-size:23px;
+  }
+
+  .hero-buttons {
+    flex-direction:column;
   }
 
   .hero-buttons a {
@@ -714,13 +759,18 @@ body {
 
 <body>
 
+<!-- ÜST MENÜ -->
+
 <header>
+
   <a class="logo" href="#anasayfa">
     <span class="logo-leaf"></span>
     <span>Curezon<small>L I F E</small></span>
   </a>
 
-  <button class="menu-button" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+  <button class="menu-button"
+          onclick="toggleMenu()"
+          aria-label="Menüyü aç">☰</button>
 
   <nav id="mainNav">
     <a href="#urunler" onclick="closeMenu()">Ürünler</a>
@@ -730,7 +780,10 @@ body {
     <a href="#iletisim" onclick="closeMenu()">İletişim</a>
   </nav>
 
-  <a class="button header-cta" href="#bayilik">İş birliği yapalım ↗</a>
+  <a class="button header-cta" href="#bayilik">
+    İş birliği yapalım ↗
+  </a>
+
 </header>
 
 <main>
@@ -740,7 +793,9 @@ body {
 <div class="hero" id="anasayfa">
 
   <div>
-    <div class="kicker">CUREZON LIFE · LEZZET VE İYİ YAŞAM</div>
+    <div class="kicker">
+      CUREZON LIFE · LEZZET VE İYİ YAŞAM
+    </div>
 
     <h1>
       Her güne iyi gelen
@@ -754,12 +809,20 @@ body {
     </p>
 
     <div class="hero-buttons">
-      <a class="button" href="#urunler">Ürün portföyünü keşfet</a>
-      <a class="outline-button" href="#hakkimizda">Bizi tanıyın</a>
+      <a class="button" href="#urunler">
+        Ürün portföyünü keşfet
+      </a>
+
+      <a class="outline-button" href="#hakkimizda">
+        Bizi tanıyın
+      </a>
     </div>
   </div>
 
+  <!-- ANA EKRAN ÜRÜN AMBALAJLARI -->
+
   <div class="product-art">
+
     <div class="product-circle"></div>
 
     <div class="package">
@@ -781,15 +844,17 @@ body {
       <strong>GÜNLÜK<br>İYİ YAŞAM</strong>
       <span>TAKVİYE EDİCİ GIDA</span>
     </div>
+
   </div>
 
 </div>
 
-<!-- KATEGORİLER -->
+<!-- ÜRÜN KATEGORİLERİ -->
 
 <section id="urunler">
 
   <div class="section-heading">
+
     <div>
       <div class="eyebrow">ÜRÜN PORTFÖYÜMÜZ</div>
       <h2>Ürün ailelerimiz</h2>
@@ -799,6 +864,7 @@ body {
       Farklı tüketim alışkanlıklarına ve beklentilere
       yanıt veren ürün gruplarımızı keşfedin.
     </p>
+
   </div>
 
   <div class="category-grid">
@@ -822,13 +888,15 @@ body {
     </a>
 
   </div>
+
 </section>
 
-<!-- ÜRÜN DETAYLARI -->
+<!-- ÜRÜN LİSTESİ -->
 
 <section class="products-section" id="sakiz">
 
   <div class="section-heading">
+
     <div>
       <div class="eyebrow">ÜRÜN SEÇKİMİZ</div>
       <h2>Öne çıkan ürün grupları</h2>
@@ -838,12 +906,17 @@ body {
       Ürün çeşitleri, aroma ve ambalaj bilgileri için
       bizimle iletişime geçebilirsiniz.
     </p>
+
   </div>
 
   <div class="product-grid">
 
     <article class="product-card">
-      <div class="product-image">DRAJE<br>SAKIZ</div>
+
+      <div class="product-image">
+        DRAJE<br>SAKIZ
+      </div>
+
       <div class="product-info">
         <small>SAKIZ</small>
         <h3>Draje Sakız</h3>
@@ -852,10 +925,15 @@ body {
           ve buz nane aroma seçenekleri.
         </p>
       </div>
+
     </article>
 
     <article class="product-card" id="seker">
-      <div class="product-image">PRES<br>ŞEKER</div>
+
+      <div class="product-image">
+        PRES<br>ŞEKER
+      </div>
+
       <div class="product-info">
         <small>ŞEKER</small>
         <h3>Pres Şeker</h3>
@@ -864,10 +942,15 @@ body {
           ve tarçın aroma seçenekleri.
         </p>
       </div>
+
     </article>
 
     <article class="product-card" id="takviye">
-      <div class="product-image">GÜNLÜK<br>İYİ YAŞAM</div>
+
+      <div class="product-image">
+        GÜNLÜK<br>İYİ YAŞAM
+      </div>
+
       <div class="product-info">
         <small>TAKVİYE EDİCİ GIDA</small>
         <h3>Vitamin ve Mineral</h3>
@@ -876,9 +959,11 @@ body {
           Multi Vitamin Mineral ürün grupları.
         </p>
       </div>
+
     </article>
 
   </div>
+
 </section>
 
 <!-- HAKKIMIZDA -->
@@ -886,14 +971,22 @@ body {
 <section class="about" id="hakkimizda">
 
   <div class="about-visual">
+
     <div>
       <div class="kicker">CUREZON LIFE</div>
-      <strong>Lezzet ve iyi yaşam<br>aynı çatı altında.</strong>
+
+      <strong>
+        Lezzet ve iyi yaşam<br>
+        aynı çatı altında.
+      </strong>
+
       <p>Ürün geliştirme · Üretim · İş ortaklığı</p>
     </div>
+
   </div>
 
   <div>
+
     <div class="eyebrow">BİZ KİMİZ?</div>
 
     <h2>Güvenilir ürünler, güçlü iş birlikleri.</h2>
@@ -913,7 +1006,10 @@ body {
       bilgileri için ekibimizle iletişime geçebilirsiniz.
     </p>
 
-    <a class="button" href="#iletisim">Bize ulaşın</a>
+    <a class="button" href="#iletisim">
+      Bize ulaşın
+    </a>
+
   </div>
 
 </section>
@@ -924,13 +1020,16 @@ body {
 
   <div>
     <h2>İş ortağımız olun.</h2>
+
     <p>
       Bayilik, distribütörlük ve satış iş birlikleri için
       talebinizi bize iletin.
     </p>
   </div>
 
-  <a class="button" href="#bayilik-formu">Bayilik başvurusu ↗</a>
+  <a class="button" href="#bayilik-formu">
+    Bayilik başvurusu ↗
+  </a>
 
 </section>
 
@@ -939,6 +1038,7 @@ body {
 <section id="bayilik-formu">
 
   <div class="section-heading">
+
     <div>
       <div class="eyebrow">BİRLİKTE BÜYÜYELİM</div>
       <h2>Başvuru formları</h2>
@@ -948,13 +1048,17 @@ body {
       Bayilik ve kariyer başvurularınızı bu bölümden
       hazırlayabilirsiniz.
     </p>
+
   </div>
 
   <div class="forms">
 
+    <!-- BAYİLİK FORMU -->
+
     <form class="form-card" onsubmit="demoSubmit(event)">
 
       <h3>Bayilik başvurusu</h3>
+
       <p>İş birliği talebinizi bize iletin.</p>
 
       <label for="dealerName">Ad Soyad</label>
@@ -975,13 +1079,23 @@ body {
       <label for="dealerMessage">Mesajınız</label>
       <textarea id="dealerMessage"></textarea>
 
-      <button class="button" type="submit">Başvuruyu gönder</button>
+      <button class="button" type="submit">
+        Başvuruyu gönder
+      </button>
+
+      <div class="form-note">
+        Başvuru kayıt sistemi henüz etkinleştirilmemiştir.
+      </div>
 
     </form>
 
-    <form class="form-card" id="kariyer" onsubmit="demoSubmit(event)">
+    <!-- KARİYER FORMU -->
+
+    <form class="form-card" id="kariyer"
+          onsubmit="demoSubmit(event)">
 
       <h3>Kariyer / İş başvurusu</h3>
+
       <p>Ekibimize katılmak için bilgilerinizi paylaşın.</p>
 
       <label for="jobName">Ad Soyad</label>
@@ -999,11 +1113,18 @@ body {
       <label for="jobMessage">Kısa ön yazı</label>
       <textarea id="jobMessage"></textarea>
 
-      <button class="button" type="submit">Başvuruyu gönder</button>
+      <button class="button" type="submit">
+        Başvuruyu gönder
+      </button>
+
+      <div class="form-note">
+        Başvuru kayıt sistemi henüz etkinleştirilmemiştir.
+      </div>
 
     </form>
 
   </div>
+
 </section>
 
 <!-- İLETİŞİM -->
@@ -1032,17 +1153,28 @@ body {
 <footer>
 
   <div>
+
     <a class="logo" href="#anasayfa" style="color:white">
       <span class="logo-leaf"></span>
       <span>Curezon<small>L I F E</small></span>
     </a>
+
     <p>Lezzet ve iyi yaşam.</p>
+
   </div>
 
   <div>
+
     <strong>Curezon Life</strong>
-    <p>Ürünler · Hakkımızda · Bayilik · Kariyer · İletişim</p>
-    <p>© <span id="year"></span> Curezon Life. Tüm hakları saklıdır.</p>
+
+    <p>
+      Ürünler · Hakkımızda · Bayilik · Kariyer · İletişim
+    </p>
+
+    <p>
+      © <span id="year"></span> Curezon Life. Tüm hakları saklıdır.
+    </p>
+
   </div>
 
 </footer>
