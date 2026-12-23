@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Curezon Life - Sakız, pres şeker ve takviye edici gıda ürünleri.">
+<meta name="theme-color" content="#102b4e">
 <title>Curezon Life | Lezzet ve İyi Yaşam</title>
 
 <style>
@@ -17,457 +19,678 @@
   --paper:#f7f8f4;
   --line:#e5e9e2;
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:90px; }
-body {
+
+* {
+  box-sizing:border-box;
   margin:0;
-  font-family:Arial, sans-serif;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
   color:var(--ink);
   background:white;
+  line-height:1.6;
 }
-a { text-decoration:none; color:inherit; }
-button,input,textarea { font:inherit; }
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,textarea {
+  font:inherit;
+}
+
+/* ÜST MENÜ */
 
 header {
   height:78px;
+  padding:0 6%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 6%;
-  background:white;
+  background:#fff;
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:100;
   border-bottom:1px solid var(--line);
 }
+
 .logo {
   display:flex;
   align-items:center;
   gap:10px;
-  font-size:25px;
-  font-weight:900;
   color:var(--navy);
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:-1px;
 }
+
+.logo-leaf {
+  width:19px;
+  height:32px;
+  background:var(--green);
+  border-radius:100% 0 100% 0;
+  transform:rotate(18deg);
+}
+
 .logo small {
   display:block;
   color:var(--green);
   font-size:10px;
   letter-spacing:7px;
+  line-height:1.2;
 }
-.leaf {
-  width:18px;
-  height:31px;
-  background:var(--green);
-  border-radius:100% 0 100% 0;
-  transform:rotate(18deg);
-}
+
 nav {
   display:flex;
   align-items:center;
   gap:28px;
+}
+
+nav a {
   font-size:14px;
   font-weight:bold;
 }
-nav a:hover { color:var(--green); }
-.btn {
-  display:inline-block;
+
+nav a:hover {
+  color:var(--green);
+}
+
+.button {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:13px 21px;
   background:var(--green);
-  color:#10220b;
-  padding:14px 22px;
+  color:#14240b;
   border:0;
   border-radius:5px;
   font-weight:bold;
   cursor:pointer;
 }
-.menuBtn {
+
+.menu-button {
   display:none;
-  background:none;
   border:0;
-  font-size:26px;
+  background:none;
+  font-size:27px;
+  color:var(--navy);
+  cursor:pointer;
 }
 
 /* ANA EKRAN */
+
 .hero {
-  background:linear-gradient(110deg,#0d2747,#163e68 65%,#1b4c70);
-  color:white;
   min-height:570px;
+  padding:70px 7%;
   display:grid;
   grid-template-columns:1.1fr .9fr;
   align-items:center;
-  padding:70px 7%;
+  gap:30px;
+  color:white;
+  background:linear-gradient(115deg,#0d2747,#173e68 65%,#1b4c70);
   overflow:hidden;
 }
+
 .kicker {
+  color:var(--lime);
   font-size:12px;
+  font-weight:bold;
   letter-spacing:3px;
-  color:#b6e66c;
-  font-weight:900;
 }
+
 .hero h1 {
-  font-size:clamp(42px,5.3vw,72px);
-  line-height:1.04;
-  margin:24px 0;
+  font-size:clamp(42px,5.3vw,70px);
+  line-height:1.06;
   letter-spacing:-2px;
+  margin:23px 0;
 }
-.hero h1 span { color:var(--lime); }
+
+.hero h1 span {
+  color:var(--lime);
+}
+
 .hero p {
+  max-width:570px;
+  color:#e4edf5;
   font-size:17px;
   line-height:1.8;
-  max-width:580px;
-  color:#e3edf5;
 }
-.heroActions {
+
+.hero-buttons {
   display:flex;
   gap:12px;
-  margin-top:30px;
   flex-wrap:wrap;
+  margin-top:28px;
 }
-.outline {
-  border:1px solid #ffffff66;
-  color:white;
-  padding:14px 21px;
+
+.outline-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 21px;
+  border:1px solid #ffffff80;
   border-radius:5px;
+  color:white;
   font-weight:bold;
 }
-.productArt {
+
+/* ÜRÜN GÖRSELİ */
+
+.product-art {
   height:390px;
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
 }
-.orb {
-  width:290px;
-  height:290px;
-  background:linear-gradient(145deg,#b6df78,#6da83b);
+
+.product-circle {
+  width:280px;
+  height:280px;
   border-radius:50%;
-  position:absolute;
+  background:linear-gradient(140deg,#b6df78,#6da83b);
 }
-.pack {
+
+.package {
   position:absolute;
   width:145px;
-  height:210px;
+  height:205px;
+  padding:18px 10px;
   border-radius:12px;
-  padding:20px 12px;
-  text-align:center;
-  color:#183a35;
-  font-weight:900;
-  box-shadow:0 20px 35px #0003;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(140deg,#edf4df,#a9c98b);
+  color:#173d35;
+  box-shadow:0 18px 30px #0003;
   transform:rotate(-10deg);
-  background:linear-gradient(145deg,#e8f0d8,#a9c98b);
-}
-.pack b { font-size:19px; }
-.pack small { letter-spacing:2px; font-size:9px; }
-.pack i {
-  font-style:normal;
-  background:#ffffff99;
-  border-radius:50%;
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  margin:auto;
-  font-size:24px;
-}
-.pack.two {
-  background:linear-gradient(145deg,#ffd77b,#e6a53e);
-  transform:rotate(9deg) translate(130px,-35px);
-  color:#51340f;
-}
-.pack.three {
-  background:linear-gradient(145deg,#9cc5d9,#477b9a);
-  transform:rotate(-5deg) translate(45px,150px);
-  color:white;
-  width:155px;
-  height:145px;
 }
 
-/* GENEL BÖLÜMLER */
-section { padding:82px 7%; }
-.sectionHead {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:20px;
-  margin-bottom:34px;
-}
-.sectionHead h2 {
-  font-size:clamp(30px,4vw,44px);
-  color:var(--navy);
-  margin:10px 0;
-}
-.sectionHead p {
-  color:var(--muted);
-  max-width:490px;
-  line-height:1.7;
-}
-.eyebrow {
-  color:#6c9f36;
-  font-size:11px;
-  font-weight:900;
+.package small {
+  font-size:9px;
+  font-weight:bold;
   letter-spacing:2px;
 }
 
+.package strong {
+  font-size:19px;
+  line-height:1.2;
+}
+
+.package span {
+  font-size:12px;
+  font-weight:bold;
+}
+
+.package.second {
+  background:linear-gradient(140deg,#ffdc91,#e7a83e);
+  color:#533710;
+  transform:rotate(9deg) translate(125px,-30px);
+}
+
+.package.third {
+  width:155px;
+  height:140px;
+  background:linear-gradient(140deg,#9cc5d9,#477b9a);
+  color:white;
+  transform:rotate(-5deg) translate(40px,145px);
+}
+
+/* GENEL BÖLÜMLER */
+
+section {
+  padding:80px 7%;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:32px;
+}
+
+.eyebrow {
+  color:#6c9f36;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.section-heading h2,
+.about h2,
+.contact h2 {
+  color:var(--navy);
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.2;
+  margin-top:10px;
+}
+
+.section-heading p {
+  max-width:480px;
+  color:var(--muted);
+}
+
 /* KATEGORİLER */
-.categories {
+
+.category-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:18px;
+  gap:20px;
 }
-.category {
+
+.category-card {
   border:1px solid var(--line);
   border-radius:12px;
-  padding:26px;
+  padding:27px;
   min-height:190px;
+  background:white;
   transition:.2s;
 }
-.category:hover {
-  transform:translateY(-4px);
-  box-shadow:0 15px 35px #102b4e12;
+
+.category-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 30px #102b4e12;
 }
-.symbol {
+
+.category-icon {
   width:48px;
   height:48px;
   border-radius:12px;
-  background:#edf5e4;
   display:grid;
   place-items:center;
-  font-size:24px;
+  background:#edf5e4;
+  color:var(--green);
+  font-size:25px;
 }
-.category h3 {
+
+.category-card h3 {
+  margin:18px 0 8px;
   color:var(--navy);
   font-size:21px;
-  margin:20px 0 8px;
 }
-.category p {
+
+.category-card p {
   color:var(--muted);
-  line-height:1.6;
   font-size:14px;
 }
 
 /* ÜRÜNLER */
-.products { background:var(--paper); }
-.productGrid {
+
+.products-section {
+  background:var(--paper);
+}
+
+.product-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:18px;
+  gap:20px;
 }
-.product {
-  background:white;
+
+.product-card {
+  overflow:hidden;
   border:1px solid var(--line);
   border-radius:12px;
-  overflow:hidden;
+  background:white;
 }
-.productVisual {
-  height:190px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#eaf2df,#d4e5bd);
-}
-.productVisual span {
-  font-size:28px;
-  font-weight:900;
-  color:var(--navy);
+
+.product-image {
+  height:200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   text-align:center;
+  padding:20px;
+  background:linear-gradient(135deg,#eaf2df,#d4e5bd);
+  color:var(--navy);
+  font-size:27px;
+  font-weight:900;
 }
-.product:nth-child(2) .productVisual {
+
+.product-card:nth-child(2) .product-image {
   background:linear-gradient(135deg,#fff0d2,#f2c36f);
 }
-.product:nth-child(3) .productVisual {
+
+.product-card:nth-child(3) .product-image {
   background:linear-gradient(135deg,#e0edf2,#9ec4d5);
 }
-.productInfo { padding:20px; }
-.productInfo small {
+
+.product-info {
+  padding:22px;
+}
+
+.product-info small {
   color:#6c9f36;
-  font-weight:900;
+  font-weight:bold;
   letter-spacing:1px;
 }
-.productInfo h3 {
+
+.product-info h3 {
   margin:8px 0;
   color:var(--navy);
+  font-size:21px;
 }
-.productInfo p {
+
+.product-info p {
   color:var(--muted);
   font-size:14px;
-  line-height:1.6;
 }
 
 /* HAKKIMIZDA */
+
 .about {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:55px;
   align-items:center;
+  gap:55px;
 }
-.aboutVisual {
+
+.about-visual {
   min-height:330px;
+  padding:30px;
   border-radius:16px;
-  background:linear-gradient(145deg,#102b4e,#1e527b);
-  display:grid;
-  place-items:center;
-  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
   text-align:center;
-  padding:35px;
+  color:white;
+  background:linear-gradient(140deg,#102b4e,#1e527b);
 }
-.aboutVisual strong {
-  font-size:34px;
+
+.about-visual strong {
   display:block;
+  font-size:32px;
+  line-height:1.3;
 }
+
 .about p {
-  line-height:1.8;
+  margin:15px 0;
   color:var(--muted);
 }
 
 /* BAYİLİK */
-.infoBand {
+
+.partnership {
   background:#edf4e6;
-  display:grid;
-  grid-template-columns:1fr auto;
+  display:flex;
   align-items:center;
-  gap:20px;
-}
-.infoBand h2 {
-  color:var(--navy);
-  font-size:32px;
-  margin:0 0 10px;
-}
-.infoBand p {
-  color:var(--muted);
-  line-height:1.7;
+  justify-content:space-between;
+  gap:25px;
 }
 
-/* FORMLAR */
+.partnership h2 {
+  color:var(--navy);
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.partnership p {
+  color:var(--muted);
+}
+
+/* FORM ALANLARI */
+
 .forms {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:22px;
 }
-.formCard {
+
+.form-card {
   border:1px solid var(--line);
   border-radius:12px;
-  padding:26px;
+  padding:25px;
+  background:white;
 }
-.formCard h3 { color:var(--navy); }
-.formCard p {
+
+.form-card h3 {
+  color:var(--navy);
+  font-size:22px;
+}
+
+.form-card p {
   color:var(--muted);
   font-size:14px;
+  margin:8px 0 15px;
 }
-.formCard label {
+
+.form-card label {
   display:block;
+  margin:12px 0 5px;
   font-size:13px;
   font-weight:bold;
-  margin:13px 0 6px;
 }
-.formCard input,
-.formCard textarea {
+
+.form-card input,
+.form-card textarea {
   width:100%;
   padding:12px;
   border:1px solid #d9e0d7;
   border-radius:6px;
+  outline:none;
 }
-.formCard textarea {
-  min-height:90px;
+
+.form-card input:focus,
+.form-card textarea:focus {
+  border-color:var(--green);
 }
-.notice {
+
+.form-card textarea {
+  min-height:95px;
+  resize:vertical;
+}
+
+.form-card button {
+  margin-top:17px;
+}
+
+.form-note {
+  margin-top:12px;
   font-size:12px;
   color:var(--muted);
-  margin-top:12px;
 }
 
-/* ALT BÖLÜM */
+/* İLETİŞİM VE ALT BİLGİ */
+
+.contact {
+  background:var(--paper);
+}
+
+.contact p {
+  color:var(--muted);
+  margin:15px 0 22px;
+}
+
 footer {
-  background:#0b2038;
-  color:#dce7ef;
   padding:45px 7% 90px;
+  background:#0b2038;
+  color:white;
   display:flex;
   justify-content:space-between;
-  gap:25px;
   flex-wrap:wrap;
+  gap:25px;
 }
-footer p {
-  color:#aebdca;
-  font-size:13px;
-}
-.mobileBar { display:none; }
 
-/* TELEFON UYUMLULUĞU */
+footer p {
+  color:#b7c5d2;
+  font-size:13px;
+  margin-top:10px;
+}
+
+/* MOBİL ALT MENÜ */
+
+.mobile-menu {
+  display:none;
+}
+
+/* TABLET VE TELEFON */
+
 @media(max-width:800px) {
+
   header {
     height:68px;
     padding:0 18px;
   }
-  .menuBtn { display:block; }
+
+  .menu-button {
+    display:block;
+  }
+
   nav {
     display:none;
     position:absolute;
     top:68px;
     left:0;
     right:0;
+    padding:20px 24px;
     background:white;
-    padding:22px;
     flex-direction:column;
-    align-items:stretch;
-    gap:20px;
-    border-bottom:1px solid var(--line);
+    align-items:flex-start;
+    gap:18px;
+    box-shadow:0 12px 20px #0001;
   }
-  nav.open { display:flex; }
-  .navCta { display:none; }
+
+  nav.open {
+    display:flex;
+  }
+
+  .header-cta {
+    display:none;
+  }
+
   .hero {
     grid-template-columns:1fr;
-    padding:60px 24px 35px;
+    padding:55px 23px 35px;
     min-height:auto;
   }
-  .hero h1 { font-size:46px; }
-  .productArt {
-    height:300px;
+
+  .hero h1 {
+    font-size:36px;
+    line-height:1.08;
+    letter-spacing:-1.2px;
+    max-width:100%;
+  }
+
+  .hero h1 br {
+    display:none;
+  }
+
+  .hero p {
+    font-size:15px;
+    line-height:1.65;
+  }
+
+  .product-art {
+    height:290px;
     margin-top:15px;
   }
-  .orb {
-    width:230px;
-    height:230px;
+
+  .product-circle {
+    width:220px;
+    height:220px;
   }
-  .pack { transform:scale(.82) rotate(-10deg); }
-  .pack.two {
-    transform:scale(.82) rotate(9deg) translate(120px,-35px);
+
+  .package {
+    transform:scale(.78) rotate(-10deg);
   }
-  .pack.three {
-    transform:scale(.82) rotate(-5deg) translate(45px,140px);
+
+  .package.second {
+    transform:scale(.78) rotate(9deg) translate(110px,-30px);
   }
-  section { padding:60px 22px; }
-  .sectionHead { display:block; }
-  .categories,.productGrid,.about,.forms {
+
+  .package.third {
+    transform:scale(.78) rotate(-5deg) translate(40px,130px);
+  }
+
+  section {
+    padding:58px 21px;
+  }
+
+  .section-heading {
+    display:block;
+  }
+
+  .section-heading p {
+    margin-top:12px;
+  }
+
+  .category-grid,
+  .product-grid {
     grid-template-columns:1fr;
   }
-  .aboutVisual { min-height:240px; }
-  .infoBand { grid-template-columns:1fr; }
-  .mobileBar {
+
+  .about,
+  .forms {
+    grid-template-columns:1fr;
+  }
+
+  .about-visual {
+    min-height:240px;
+  }
+
+  .partnership {
+    display:block;
+  }
+
+  .partnership .button {
+    margin-top:18px;
+  }
+
+  .mobile-menu {
     position:fixed;
     bottom:0;
     left:0;
     right:0;
-    z-index:30;
+    z-index:200;
     display:flex;
     justify-content:space-around;
+    align-items:center;
     background:white;
     border-top:1px solid var(--line);
-    padding:10px 4px calc(10px + env(safe-area-inset-bottom));
-    box-shadow:0 -5px 20px #102b4e12;
+    padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+    box-shadow:0 -5px 18px #102b4e12;
   }
-  .mobileBar a {
+
+  .mobile-menu a {
+    text-align:center;
+    color:var(--navy);
     font-size:10px;
     font-weight:bold;
-    color:var(--navy);
-    text-align:center;
   }
-  .mobileBar span {
+
+  .mobile-menu span {
     display:block;
-    font-size:18px;
-    margin-bottom:3px;
+    font-size:19px;
+    margin-bottom:2px;
   }
-  footer { padding-bottom:100px; }
+
+  footer {
+    padding-bottom:105px;
+  }
+}
+
+@media(max-width:380px) {
+  .hero h1 {
+    font-size:32px;
+  }
+
+  .logo {
+    font-size:23px;
+  }
+
+  .hero-buttons a {
+    width:100%;
+  }
 }
 </style>
 </head>
@@ -475,272 +698,389 @@ footer p {
 <body>
 
 <header>
-<a class="logo" href="#anasayfa">
-  <i class="leaf"></i>
-  <span>Curezon<small>L I F E</small></span>
-</a>
+  <a class="logo" href="#anasayfa">
+    <span class="logo-leaf"></span>
+    <span>Curezon<small>L I F E</small></span>
+  </a>
 
-<button class="menuBtn" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <button class="menu-button" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
 
-<nav>
-  <a href="#urunler">Ürünler</a>
-  <a href="#hakkimizda">Hakkımızda</a>
-  <a href="#bayilik">Bayilik</a>
-  <a href="#kariyer">Kariyer</a>
-  <a href="#iletisim">İletişim</a>
-</nav>
+  <nav id="mainNav">
+    <a href="#urunler" onclick="closeMenu()">Ürünler</a>
+    <a href="#hakkimizda" onclick="closeMenu()">Hakkımızda</a>
+    <a href="#bayilik" onclick="closeMenu()">Bayilik</a>
+    <a href="#kariyer" onclick="closeMenu()">Kariyer</a>
+    <a href="#iletisim" onclick="closeMenu()">İletişim</a>
+  </nav>
 
-<a class="btn navCta" href="#bayilik">İş birliği yapalım ↗</a>
+  <a class="button header-cta" href="#bayilik">İş birliği yapalım ↗</a>
 </header>
 
 <main>
 
+<!-- ANA SAYFA -->
+
 <div class="hero" id="anasayfa">
-<div>
-  <div class="kicker">CUREZON LIFE · LEZZET VE İYİ YAŞAM</div>
-  <h1>Her güne iyi gelen<br><span>küçük</span> dokunuşlar.</h1>
-  <p>
-    Sakız, pres şeker ve takviye edici gıda kategorilerinde;
-    farklı ihtiyaçlara, farklı formlara ve farklı damak tatlarına
-    yönelik ürünler geliştiriyoruz.
-  </p>
-  <div class="heroActions">
-    <a class="btn" href="#urunler">Ürün portföyünü keşfet</a>
-    <a class="outline" href="#hakkimizda">Bizi tanıyın</a>
+
+  <div>
+    <div class="kicker">CUREZON LIFE · LEZZET VE İYİ YAŞAM</div>
+
+    <h1>
+      Her güne iyi gelen
+      <span>küçük</span> dokunuşlar.
+    </h1>
+
+    <p>
+      Sakız, pres şeker ve takviye edici gıda kategorilerinde;
+      farklı ihtiyaçlara, farklı formlara ve farklı damak
+      tatlarına yönelik ürünler geliştiriyoruz.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="button" href="#urunler">Ürün portföyünü keşfet</a>
+      <a class="outline-button" href="#hakkimizda">Bizi tanıyın</a>
+    </div>
   </div>
+
+  <div class="product-art">
+    <div class="product-circle"></div>
+
+    <div class="package">
+      <small>CUREZON LIFE</small>
+      <strong>DRAJE<br>SAKIZ</strong>
+      <span>NANE</span>
+      <strong>✳</strong>
+    </div>
+
+    <div class="package second">
+      <small>CUREZON LIFE</small>
+      <strong>PRES<br>ŞEKER</strong>
+      <span>LİMON</span>
+      <strong>✦</strong>
+    </div>
+
+    <div class="package third">
+      <small>CUREZON LIFE</small>
+      <strong>GÜNLÜK<br>İYİ YAŞAM</strong>
+      <span>TAKVİYE EDİCİ GIDA</span>
+    </div>
+  </div>
+
 </div>
 
-<div class="productArt">
-  <div class="orb"></div>
-  <div class="pack">
-    <small>CUREZON LIFE</small>
-    <b>DRAJE<br>SAKIZ</b>
-    <span>NANE</span>
-    <i>✳</i>
-  </div>
-  <div class="pack two">
-    <small>CUREZON LIFE</small>
-    <b>PRES<br>ŞEKER</b>
-    <span>LİMON</span>
-    <i>✦</i>
-  </div>
-  <div class="pack three">
-    <small>CUREZON LIFE</small>
-    <b>GÜNLÜK<br>İYİ YAŞAM</b>
-    <span>TAKVİYE EDİCİ GIDA</span>
-  </div>
-</div>
-</div>
+<!-- KATEGORİLER -->
 
 <section id="urunler">
-<div class="sectionHead">
-  <div>
-    <div class="eyebrow">ÜRÜN PORTFÖYÜMÜZ</div>
-    <h2>Ürün ailelerimiz</h2>
-  </div>
-  <p>Farklı tüketim alışkanlıklarına ve beklentilere yanıt veren ürün gruplarımızı keşfedin.</p>
-</div>
 
-<div class="categories">
-  <a class="category" href="#sakiz">
-    <div class="symbol">✳</div>
-    <h3>Sakız</h3>
-    <p>Pres sakız ve draje sakız çeşitleri.</p>
-  </a>
-  <a class="category" href="#seker">
-    <div class="symbol">✦</div>
-    <h3>Pres Şeker</h3>
-    <p>Farklı aroma seçenekleriyle pratik şeker ürünleri.</p>
-  </a>
-  <a class="category" href="#takviye">
-    <div class="symbol">＋</div>
-    <h3>Takviye Edici Gıda</h3>
-    <p>Günlük yaşamı destekleyen ürün seçenekleri.</p>
-  </a>
-</div>
-</section>
-
-<section class="products" id="sakiz">
-<div class="sectionHead">
-  <div>
-    <div class="eyebrow">ÜRÜN SEÇKİSİ</div>
-    <h2>Öne çıkan ürün grupları</h2>
-  </div>
-  <p>Ürün çeşitleri, aroma ve ambalaj bilgileri için bizimle iletişime geçebilirsiniz.</p>
-</div>
-
-<div class="productGrid">
-  <article class="product">
-    <div class="productVisual"><span>DRAJE<br>SAKIZ</span></div>
-    <div class="productInfo">
-      <small>SAKIZ</small>
-      <h3>Draje Sakız</h3>
-      <p>Nane, limon, çilek, karpuz, orman meyveleri ve buz nane aroma seçenekleri.</p>
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">ÜRÜN PORTFÖYÜMÜZ</div>
+      <h2>Ürün ailelerimiz</h2>
     </div>
-  </article>
 
-  <article class="product" id="seker">
-    <div class="productVisual"><span>PRES<br>ŞEKER</span></div>
-    <div class="productInfo">
-      <small>ŞEKER</small>
+    <p>
+      Farklı tüketim alışkanlıklarına ve beklentilere
+      yanıt veren ürün gruplarımızı keşfedin.
+    </p>
+  </div>
+
+  <div class="category-grid">
+
+    <a class="category-card" href="#sakiz">
+      <div class="category-icon">✳</div>
+      <h3>Sakız</h3>
+      <p>Pres sakız ve draje sakız çeşitleri.</p>
+    </a>
+
+    <a class="category-card" href="#seker">
+      <div class="category-icon">✦</div>
       <h3>Pres Şeker</h3>
-      <p>Nane, limon, çilek, portakal, orman meyveleri ve tarçın aroma seçenekleri.</p>
-    </div>
-  </article>
+      <p>Farklı aroma seçenekleriyle pres şeker ürünleri.</p>
+    </a>
 
-  <article class="product" id="takviye">
-    <div class="productVisual"><span>GÜNLÜK<br>İYİ YAŞAM</span></div>
-    <div class="productInfo">
-      <small>TAKVİYE EDİCİ GIDA</small>
-      <h3>Vitamin ve Mineral</h3>
-      <p>Magnezyum Kompleks + B6 ve Multi Vitamin Mineral ürün grupları.</p>
-    </div>
-  </article>
-</div>
+    <a class="category-card" href="#takviye">
+      <div class="category-icon">＋</div>
+      <h3>Takviye Edici Gıda</h3>
+      <p>Vitamin ve mineral ürün grupları.</p>
+    </a>
+
+  </div>
 </section>
+
+<!-- ÜRÜN DETAYLARI -->
+
+<section class="products-section" id="sakiz">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">ÜRÜN SEÇKİMİZ</div>
+      <h2>Öne çıkan ürün grupları</h2>
+    </div>
+
+    <p>
+      Ürün çeşitleri, aroma ve ambalaj bilgileri için
+      bizimle iletişime geçebilirsiniz.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-image">DRAJE<br>SAKIZ</div>
+      <div class="product-info">
+        <small>SAKIZ</small>
+        <h3>Draje Sakız</h3>
+        <p>
+          Nane, limon, çilek, karpuz, orman meyveleri
+          ve buz nane aroma seçenekleri.
+        </p>
+      </div>
+    </article>
+
+    <article class="product-card" id="seker">
+      <div class="product-image">PRES<br>ŞEKER</div>
+      <div class="product-info">
+        <small>ŞEKER</small>
+        <h3>Pres Şeker</h3>
+        <p>
+          Nane, limon, çilek, portakal, orman meyveleri
+          ve tarçın aroma seçenekleri.
+        </p>
+      </div>
+    </article>
+
+    <article class="product-card" id="takviye">
+      <div class="product-image">GÜNLÜK<br>İYİ YAŞAM</div>
+      <div class="product-info">
+        <small>TAKVİYE EDİCİ GIDA</small>
+        <h3>Vitamin ve Mineral</h3>
+        <p>
+          Magnezyum Kompleks + B6 ve
+          Multi Vitamin Mineral ürün grupları.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
 
 <section class="about" id="hakkimizda">
-<div class="aboutVisual">
-  <div>
-    <div class="kicker">CUREZON LIFE</div>
-    <strong>Lezzet ve iyi yaşam<br>aynı çatı altında.</strong>
-    <p>Ürün geliştirme · Üretim · İş ortaklığı</p>
+
+  <div class="about-visual">
+    <div>
+      <div class="kicker">CUREZON LIFE</div>
+      <strong>Lezzet ve iyi yaşam<br>aynı çatı altında.</strong>
+      <p>Ürün geliştirme · Üretim · İş ortaklığı</p>
+    </div>
   </div>
-</div>
 
-<div>
-  <div class="eyebrow">BİZ KİMİZ?</div>
-  <h2 style="font-size:40px;color:var(--navy)">Güvenilir ürünler, güçlü iş birlikleri.</h2>
-  <p>
-    Curezon Life olarak sakız, pres şeker ve takviye edici gıda
-    kategorilerinde ürün portföyümüzü geliştiriyor; kalite,
-    erişilebilirlik ve sürdürülebilir iş ortaklığı odağıyla çalışıyoruz.
-  </p>
-  <p>
-    Ürünlerimizin güncel ambalaj, içerik ve teknik bilgileri için
-    ekibimizle iletişime geçebilirsiniz.
-  </p>
-  <a class="btn" href="#iletisim">Bize ulaşın</a>
-</div>
+  <div>
+    <div class="eyebrow">BİZ KİMİZ?</div>
+
+    <h2>Güvenilir ürünler, güçlü iş birlikleri.</h2>
+
+    <p>
+      Curezon Life olarak sakız, pres şeker ve takviye edici
+      gıda kategorilerinde ürün portföyümüzü geliştiriyoruz.
+    </p>
+
+    <p>
+      Kalite, erişilebilirlik ve sürdürülebilir iş ortaklığı
+      odağıyla çalışıyoruz.
+    </p>
+
+    <p>
+      Ürünlerimizin güncel ambalaj, içerik ve teknik
+      bilgileri için ekibimizle iletişime geçebilirsiniz.
+    </p>
+
+    <a class="button" href="#iletisim">Bize ulaşın</a>
+  </div>
+
 </section>
 
-<section class="infoBand" id="bayilik">
-<div>
-  <h2>İş ortağımız olun.</h2>
-  <p>Bayilik, distribütörlük ve satış iş birlikleri için talebinizi iletin.</p>
-</div>
-<a class="btn" href="#bayilik-formu">Bayilik başvurusu ↗</a>
+<!-- BAYİLİK -->
+
+<section class="partnership" id="bayilik">
+
+  <div>
+    <h2>İş ortağımız olun.</h2>
+    <p>
+      Bayilik, distribütörlük ve satış iş birlikleri için
+      talebinizi bize iletin.
+    </p>
+  </div>
+
+  <a class="button" href="#bayilik-formu">Bayilik başvurusu ↗</a>
+
 </section>
+
+<!-- BAŞVURU FORMLARI -->
 
 <section id="bayilik-formu">
-<div class="sectionHead">
-  <div>
-    <div class="eyebrow">BİRLİKTE BÜYÜYELİM</div>
-    <h2>Başvuru ve iletişim</h2>
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">BİRLİKTE BÜYÜYELİM</div>
+      <h2>Başvuru formları</h2>
+    </div>
+
+    <p>
+      Bayilik ve kariyer başvurularınızı bu bölümden
+      hazırlayabilirsiniz.
+    </p>
   </div>
-  <p>Bayilik ve kariyer başvurularınızı bu alanlardan iletebilirsiniz.</p>
-</div>
 
-<div class="forms">
+  <div class="forms">
 
-<form class="formCard" onsubmit="demoSubmit(event)">
-  <h3>Bayilik başvurusu</h3>
-  <p>İş birliği talebinizi bize iletin.</p>
+    <form class="form-card" onsubmit="demoSubmit(event)">
 
-  <label>Ad Soyad</label>
-  <input required placeholder="Adınız ve soyadınız">
+      <h3>Bayilik başvurusu</h3>
+      <p>İş birliği talebinizi bize iletin.</p>
 
-  <label>Şirket / Firma</label>
-  <input placeholder="Firma adı">
+      <label for="dealerName">Ad Soyad</label>
+      <input id="dealerName" type="text" required>
 
-  <label>E-posta</label>
-  <input type="email" required placeholder="ornek@firma.com">
+      <label for="dealerCompany">Şirket / Firma</label>
+      <input id="dealerCompany" type="text">
 
-  <label>Telefon</label>
-  <input type="tel" placeholder="+90">
+      <label for="dealerEmail">E-posta</label>
+      <input id="dealerEmail" type="email" required>
 
-  <label>Şehir</label>
-  <input placeholder="Şehir">
+      <label for="dealerPhone">Telefon</label>
+      <input id="dealerPhone" type="tel">
 
-  <label>Mesajınız</label>
-  <textarea placeholder="İş birliği talebinizi yazın"></textarea>
+      <label for="dealerCity">Şehir</label>
+      <input id="dealerCity" type="text">
 
-  <button class="btn" type="submit">Başvuruyu gönder</button>
-  <div class="notice">Başvuru kayıt sistemi henüz bağlanmamıştır.</div>
-</form>
+      <label for="dealerMessage">Mesajınız</label>
+      <textarea id="dealerMessage"></textarea>
 
-<form class="formCard" id="kariyer" onsubmit="demoSubmit(event)">
-  <h3>Kariyer / İş başvurusu</h3>
-  <p>Ekibimize katılmak istiyorsanız bilgilerinizi paylaşın.</p>
+      <button class="button" type="submit">Başvuruyu gönder</button>
 
-  <label>Ad Soyad</label>
-  <input required placeholder="Adınız ve soyadınız">
+    </form>
 
-  <label>E-posta</label>
-  <input type="email" required placeholder="ornek@mail.com">
+    <form class="form-card" id="kariyer" onsubmit="demoSubmit(event)">
 
-  <label>Telefon</label>
-  <input type="tel" placeholder="+90">
+      <h3>Kariyer / İş başvurusu</h3>
+      <p>Ekibimize katılmak için bilgilerinizi paylaşın.</p>
 
-  <label>Başvurulan pozisyon</label>
-  <input placeholder="Pozisyon">
+      <label for="jobName">Ad Soyad</label>
+      <input id="jobName" type="text" required>
 
-  <label>Kısa ön yazı</label>
-  <textarea placeholder="Kendinizden bahsedin"></textarea>
+      <label for="jobEmail">E-posta</label>
+      <input id="jobEmail" type="email" required>
 
-  <button class="btn" type="submit">Başvuruyu gönder</button>
-  <div class="notice">Başvuru kayıt sistemi henüz bağlanmamıştır.</div>
-</form>
+      <label for="jobPhone">Telefon</label>
+      <input id="jobPhone" type="tel">
 
-</div>
+      <label for="jobPosition">Başvurulan pozisyon</label>
+      <input id="jobPosition" type="text">
+
+      <label for="jobMessage">Kısa ön yazı</label>
+      <textarea id="jobMessage"></textarea>
+
+      <button class="button" type="submit">Başvuruyu gönder</button>
+
+    </form>
+
+  </div>
 </section>
 
-<section id="iletisim" style="background:var(--paper)">
+<!-- İLETİŞİM -->
+
+<section class="contact" id="iletisim">
+
   <div class="eyebrow">İLETİŞİM</div>
-  <h2 style="font-size:40px;color:var(--navy)">Bizimle iletişime geçin.</h2>
-  <p style="color:var(--muted);line-height:1.8">
-    Ürün portföyü, satış, bayilik ve diğer konulardaki sorularınız için
-    bizimle iletişime geçebilirsiniz.
+
+  <h2>Bizimle iletişime geçin.</h2>
+
+  <p>
+    Ürün portföyü, satış, bayilik ve diğer konulardaki
+    sorularınız için bize ulaşabilirsiniz.
   </p>
-  <a class="btn" href="mailto:info@curezonlife.com">E-posta gönder ↗</a>
+
+  <a class="button" href="mailto:info@curezonlife.com">
+    E-posta gönder ↗
+  </a>
+
 </section>
 
 </main>
 
+<!-- ALT BİLGİ -->
+
 <footer>
-<div>
-  <a class="logo" href="#anasayfa" style="color:white">
-    <i class="leaf"></i>
-    <span>Curezon<small>L I F E</small></span>
-  </a>
-  <p>Lezzet ve iyi yaşam.</p>
-</div>
-<div>
-  <strong>Curezon Life</strong>
-  <p>Ürünler · Hakkımızda · Bayilik · Kariyer · İletişim</p>
-  <p>© <span id="year"></span> Curezon Life. Tüm hakları saklıdır.</p>
-</div>
+
+  <div>
+    <a class="logo" href="#anasayfa" style="color:white">
+      <span class="logo-leaf"></span>
+      <span>Curezon<small>L I F E</small></span>
+    </a>
+    <p>Lezzet ve iyi yaşam.</p>
+  </div>
+
+  <div>
+    <strong>Curezon Life</strong>
+    <p>Ürünler · Hakkımızda · Bayilik · Kariyer · İletişim</p>
+    <p>© <span id="year"></span> Curezon Life. Tüm hakları saklıdır.</p>
+  </div>
+
 </footer>
 
-<div class="mobileBar">
-  <a href="#anasayfa"><span>⌂</span>Ana Sayfa</a>
-  <a href="#urunler"><span>▦</span>Ürünler</a>
-  <a href="#bayilik"><span>↗</span>Bayilik</a>
-  <a href="#kariyer"><span>＋</span>Kariyer</a>
-  <a href="#iletisim"><span>✉</span>İletişim</a>
+<!-- MOBİL SABİT MENÜ -->
+
+<div class="mobile-menu">
+
+  <a href="#anasayfa">
+    <span>⌂</span>
+    Ana Sayfa
+  </a>
+
+  <a href="#urunler">
+    <span>▦</span>
+    Ürünler
+  </a>
+
+  <a href="#bayilik">
+    <span>↗</span>
+    Bayilik
+  </a>
+
+  <a href="#kariyer">
+    <span>＋</span>
+    Kariyer
+  </a>
+
+  <a href="#iletisim">
+    <span>✉</span>
+    İletişim
+  </a>
+
 </div>
 
 <script>
+function toggleMenu() {
+  document.getElementById("mainNav").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("mainNav").classList.remove("open");
+}
+
 function demoSubmit(event) {
   event.preventDefault();
-  alert("Form tasarımı hazır. Başvuruların kaydedilmesi için veritabanı bağlantısı henüz kurulmadı.");
+
+  alert(
+    "Başvuru formu tasarım aşamasındadır. " +
+    "Gerçek başvuru kaydı için sunucu bağlantısı gereklidir."
+  );
 }
-document.getElementById("year").textContent = new Date().getFullYear();
-document.querySelectorAll("nav a").forEach(function(link) {
-  link.addEventListener("click", function() {
-    document.querySelector("nav").classList.remove("open");
-  });
-});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
 
 </body>
