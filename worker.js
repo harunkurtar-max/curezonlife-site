@@ -87,8 +87,9 @@ async function hashPassword(password, saltHex) {
   return { salt: saltOut, hash: hashHex };
 }
 
+// Tablolar ayrı ayrı oluşturulur.
 async function createTables(db) {
-  await db.exec(`
+  await db.prepare(`
     CREATE TABLE IF NOT EXISTS admins (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL UNIQUE,
@@ -96,15 +97,17 @@ async function createTables(db) {
       password_salt TEXT NOT NULL,
       role TEXT NOT NULL DEFAULT 'admin',
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    );
+    )
+  `).run();
 
+  await db.prepare(`
     CREATE TABLE IF NOT EXISTS admin_sessions (
       token_hash TEXT PRIMARY KEY,
       admin_id INTEGER NOT NULL,
       expires_at INTEGER NOT NULL,
       FOREIGN KEY(admin_id) REFERENCES admins(id)
-    );
-  `);
+    )
+  `).run();
 }
 
 async function sha256(value) {
@@ -431,7 +434,7 @@ async function handle(request, env) {
           INSERT INTO admins (username, password_hash, password_salt, role)
           VALUES (?, ?, ?, 'admin')
         `).bind(username, hashed.hash, hashed.salt).run();
-      } catch {
+      } catch (error) {
         return json({ error: "Bu kullanıcı adı kullanılıyor olabilir." }, 409);
       }
 
