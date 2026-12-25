@@ -436,8 +436,7 @@ export default {
   async fetch(request, env) {
     try {
       return await handle(request, env);
-    } catch (error) {
-      return json({ error: "Sunucu hatası. Lütfen daha sonra tekrar deneyin." }, 500);
-    }
-  }
-};
+    catch (error) {
+  console.error("CUREZON HATA:", error);
+  return json({ error: String(error.message || error) }, 500);
+}
