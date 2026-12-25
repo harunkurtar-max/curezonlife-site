@@ -1,3 +1,4 @@
+
 const COOKIE_NAME = "curezon_admin_session";
 const SESSION_DAYS = 7;
 
@@ -63,8 +64,11 @@ async function hashPassword(password, saltHex) {
     : crypto.getRandomValues(new Uint8Array(16));
 
   const key = await crypto.subtle.importKey(
-    "raw", new TextEncoder().encode(password),
-    "PBKDF2", false, ["deriveBits"]
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
   );
 
   const bits = await crypto.subtle.deriveBits({
@@ -105,7 +109,8 @@ async function createTables(db) {
 
 async function sha256(value) {
   const digest = await crypto.subtle.digest(
-    "SHA-256", new TextEncoder().encode(value)
+    "SHA-256",
+    new TextEncoder().encode(value)
   );
   return [...new Uint8Array(digest)]
     .map(x => x.toString(16).padStart(2, "0")).join("");
@@ -132,13 +137,17 @@ async function login(request, env) {
   const username = String(data.username || "").trim().toLowerCase();
   const password = String(data.password || "");
 
-  if (!username || !password) return json({ error: "Bilgileri doldurun." }, 400);
+  if (!username || !password) {
+    return json({ error: "Bilgileri doldurun." }, 400);
+  }
 
   const admin = await env.DB.prepare(
     "SELECT * FROM admins WHERE username = ?"
   ).bind(username).first();
 
-  if (!admin) return json({ error: "Kullanıcı adı veya şifre hatalı." }, 401);
+  if (!admin) {
+    return json({ error: "Kullanıcı adı veya şifre hatalı." }, 401);
+  }
 
   const result = await hashPassword(password, admin.password_salt);
   if (result.hash !== admin.password_hash) {
@@ -221,7 +230,9 @@ async function createFirstAdmin(request, env) {
     "SELECT COUNT(*) AS total FROM admins"
   ).first();
 
-  if (count.total > 0) return json({ error: "İlk hesap zaten oluşturulmuş." }, 409);
+  if (count.total > 0) {
+    return json({ error: "İlk hesap zaten oluşturulmuş." }, 409);
+  }
 
   const username = String(data.username || "").trim().toLowerCase();
   const password = String(data.password || "");
@@ -380,10 +391,14 @@ async function handle(request, env) {
 
   if (path.startsWith("/api/")) {
     const admin = await currentAdmin(request, env);
-    if (!admin) return json({ error: "Oturum açmanız gerekiyor." }, 401);
+    if (!admin) {
+      return json({ error: "Oturum açmanız gerekiyor." }, 401);
+    }
 
     if (path === "/api/admins" && request.method === "GET") {
-      if (admin.role !== "owner") return json({ error: "Yetkiniz yok." }, 403);
+      if (admin.role !== "owner") {
+        return json({ error: "Yetkiniz yok." }, 403);
+      }
 
       const result = await env.DB.prepare(
         "SELECT id, username, role, created_at FROM admins ORDER BY id"
@@ -393,7 +408,9 @@ async function handle(request, env) {
     }
 
     if (path === "/api/admins" && request.method === "POST") {
-      if (admin.role !== "owner") return json({ error: "Yalnızca ana yönetici yönetici ekleyebilir." }, 403);
+      if (admin.role !== "owner") {
+        return json({ error: "Yalnızca ana yönetici yönetici ekleyebilir." }, 403);
+      }
 
       const data = await request.json();
       const username = String(data.username || "").trim().toLowerCase();
@@ -436,7 +453,9 @@ export default {
   async fetch(request, env) {
     try {
       return await handle(request, env);
-   } catch (error) {
-  console.error("CUREZON HATA:", error);
-  return json({ error: String(error.message || error) }, 500);
-}
+    } catch (error) {
+      console.error("CUREZON HATA:", error);
+      return json({ error: String(error.message || error) }, 500);
+    }
+  }
+};
